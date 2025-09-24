@@ -1,0 +1,194 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Footer animations */
+.transition-smooth { transition: all 200ms ease; }
+.transition-luxury { transition: transform 300ms cubic-bezier(0.34, 1.56, 0.64, 1); }
+.animate-fade-in { animation: fadeIn 0.6s ease both; }
+.animate-scale-in { animation: scaleIn 0.4s ease both; }
+.animate-glow { animation: glow 2.4s ease-in-out infinite alternate; }
+.animate-float { animation: float 6s ease-in-out infinite; }
+.animate-bounce-slow { animation: bounceSlow 2.4s ease-in-out infinite; }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.96); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes glow {
+  from { box-shadow: 0 0 0 rgba(59,130,246,0.2); }
+  to { box-shadow: 0 0 30px rgba(59,130,246,0.35); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes bounceSlow {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* Light Blue / White Brand Palette */
+    --background: 210 60% 98%;
+    --foreground: 218 30% 15%;
+
+    --card: 210 55% 99%;
+    --card-foreground: 218 30% 15%;
+
+    --popover: 210 55% 99%;
+    --popover-foreground: 218 30% 15%;
+
+    /* Primary Blues */
+    --primary: 213 94% 50%; /* Tailwind blue-500 */
+    --primary-foreground: 210 40% 98%;
+    --primary-glow: 213 94% 60%;
+
+    --secondary: 210 60% 96%;
+    --secondary-foreground: 218 30% 25%;
+
+    --muted: 210 40% 95%;
+    --muted-foreground: 218 15% 45%;
+
+    --accent: 199 89% 48%; /* sky-500 */
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 210 30% 88%;
+    --input: 210 30% 92%;
+    --ring: 213 94% 50%;
+
+    --radius: 0.75rem;
+
+    /* Brand Specific Blues */
+    --warm-gold: 213 94% 50%; /* repurposed as brand accent blue */
+    --luxury-bronze: 199 89% 48%;
+    --elegant-cream: 210 55% 99%;
+    --sophisticated-gray: 220 8% 30%;
+    --premium-white: 210 60% 98%;
+
+    /* Gradients */
+    --gradient-hero: linear-gradient(135deg, hsl(213 94% 55%), hsl(199 89% 60%));
+    --gradient-card: linear-gradient(145deg, hsl(var(--elegant-cream)), hsl(var(--premium-white)));
+    --gradient-accent: linear-gradient(90deg, hsl(var(--accent)), hsl(var(--primary-glow)));
+
+    /* Shadows & Effects */
+    --shadow-elegant: 0 10px 40px -15px hsl(213 94% 50% / 0.25);
+    --shadow-luxury: 0 25px 60px -15px hsl(220 10% 30% / 0.15);
+    --shadow-glow: 0 0 30px hsl(213 94% 50% / 0.3);
+
+    /* Animations */
+    --transition-luxury: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-smooth: all 0.3s ease-in-out;
+
+    --sidebar-background: 210 60% 98%;
+    --sidebar-foreground: 218 30% 25%;
+    --sidebar-primary: 213 94% 50%;
+    --sidebar-primary-foreground: 210 40% 98%;
+    --sidebar-accent: 210 60% 96%;
+    --sidebar-accent-foreground: 218 30% 25%;
+    --sidebar-border: 210 30% 88%;
+    --sidebar-ring: 213 94% 50%;
+  }
+
+  .dark {
+    /* Dark Theme - Deep Blue */
+    --background: 222 47% 11%;
+    --foreground: 210 40% 98%;
+
+    --card: 222 47% 13%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222 47% 13%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 213 94% 60%;
+    --primary-foreground: 222 47% 11%;
+    --primary-glow: 213 94% 70%;
+
+    --secondary: 215 28% 17%;
+    --secondary-foreground: 210 40% 96%;
+
+    --muted: 215 28% 17%;
+    --muted-foreground: 214 32% 80%;
+
+    --accent: 199 89% 60%;
+    --accent-foreground: 222 47% 11%;
+
+    --destructive: 0 75% 55%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 217 33% 20%;
+    --input: 217 33% 20%;
+    --ring: 213 94% 60%;
+
+    /* Dark Specific */
+    --warm-gold: 213 94% 60%;
+    --luxury-bronze: 199 89% 60%;
+    --elegant-cream: 222 47% 13%;
+    --sophisticated-gray: 210 10% 85%;
+    --premium-white: 222 47% 11%;
+
+    /* Dark Gradients */
+    --gradient-hero: linear-gradient(135deg, hsl(213 94% 60%), hsl(199 89% 60%));
+    --gradient-card: linear-gradient(145deg, hsl(var(--elegant-cream)), hsl(220 15% 15%));
+    --gradient-accent: linear-gradient(90deg, hsl(var(--accent)), hsl(var(--primary-glow)));
+
+    /* Dark Shadows */
+    --shadow-elegant: 0 10px 40px -15px hsl(213 94% 60% / 0.4);
+    --shadow-luxury: 0 25px 60px -15px hsl(0 0% 0% / 0.5);
+    --shadow-glow: 0 0 40px hsl(213 94% 60% / 0.5);
+
+    --sidebar-background: 222 47% 13%;
+    --sidebar-foreground: 210 40% 96%;
+    --sidebar-primary: 213 94% 60%;
+    --sidebar-primary-foreground: 222 47% 11%;
+    --sidebar-accent: 215 28% 17%;
+    --sidebar-accent-foreground: 210 40% 96%;
+    --sidebar-border: 217 33% 20%;
+    --sidebar-ring: 213 94% 60%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+@layer utilities {
+  .story-link {
+    @apply relative inline-block after:content-[''] after:absolute after:w-full after:scale-x-0 after:h-0.5 after:bottom-0 after:left-0 after:bg-primary after:origin-bottom-right after:transition-transform after:duration-300 hover:after:scale-x-100 hover:after:origin-bottom-left;
+  }
+  
+  .hover-scale {
+    @apply transition-transform duration-200 hover:scale-105;
+  }
+  
+  .transition-luxury {
+    transition: var(--transition-luxury);
+  }
+  
+  .transition-smooth {
+    transition: var(--transition-smooth);
+  }
+}

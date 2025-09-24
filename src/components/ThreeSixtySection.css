@@ -1,0 +1,29 @@
+.three-sixty {
+  padding: 3rem 1rem;
+  background: hsl(var(--background));
+  color: hsl(var(--foreground));
+}
+
+.three-sixty h2 {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  text-align: center;
+}
+
+.iframe-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: var(--shadow-luxury);
+}
+
+@media (min-width: 768px) {
+  .three-sixty {
+    padding: 4rem 1rem;
+  }
+}
+
+
+

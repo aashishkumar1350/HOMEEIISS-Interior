@@ -1,0 +1,27 @@
+User-agent: *
+Allow: /
+
+# Sitemap
+Sitemap: https://ihomemasters.com/sitemap.xml
+
+# Important pages for crawling
+Allow: /services/
+Allow: /portfolio/
+Allow: /about/
+Allow: /contact/
+Allow: /interior-designer-in-noida/
+
+# Block unnecessary files
+Disallow: /node_modules/
+Disallow: /src/
+Disallow: /.git/
+Disallow: /package.json
+Disallow: /package-lock.json
+Disallow: /tsconfig.json
+Disallow: /vite.config.ts
+Disallow: /tailwind.config.ts
+Disallow: /eslint.config.js
+Disallow: /postcss.config.js
+
+# Crawl delay (optional)
+Crawl-delay: 1
